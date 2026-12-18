@@ -162,6 +162,11 @@ export default function Casos() {
         fragmentShader: FRAG,
         transparent: true,
         side: THREE.DoubleSide,
+        // Las tarjetas están curvadas y se solapan en 3D: sin depth test/write
+        // evitamos que una "atraviese" a otra; el orden lo da renderOrder
+        // (algoritmo del pintor: frontal al final = encima).
+        depthTest: false,
+        depthWrite: false,
       });
       const tex = loader.load(p.cover, (t) => {
         const img = t.image as HTMLImageElement | undefined;
