@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio Santiago Muñoz — Director de Ecosistemas Digitales
 
-## Getting Started
+> Sitio de marca personal que **complementa** (no repite) el portafolio audiovisual de Behance.
+> Objetivo: proyectar un perfil de **innovación, estrategia digital, experimentación con IA y
+> desarrollo de ecosistemas digitales** para marcas y organizaciones.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🎯 Resumen ejecutivo
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Santiago ya tiene un portafolio audiovisual sólido en [Behance (flipa1)](https://www.behance.net/flipa1):
+dirección, fotografía, short films, branding, piezas institucionales. Este sitio **no duplica** ese
+material: lo usa como **prueba de oficio creativo** y construye encima la capa que hoy no se ve en
+ningún lado: **la del estratega-constructor que orquesta IA, automatización y producto digital.**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El diferenciador no es "sé de video" ni "sé de IA". Es la **intersección**: una misma persona que
+**dirige equipos en un set y dirige sistemas de agentes de IA**. Ese es el posicionamiento que casi
+nadie puede reclamar con pruebas — y Santiago sí puede.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧭 Concepto rector: **"Del set al sistema"**
 
-## Learn More
+**Rol / headline:** *Director de Ecosistemas Digitales.*
+**Tagline:** *Dirijo ecosistemas digitales — de la luz al dato, del set al sistema.*
 
-To learn more about Next.js, take a look at the following resources:
+El hilo conductor de toda su trayectoria es la **dirección / orquestación**:
+- En cine y TV **dirige** equipos, luz y narrativa.
+- Con IA **orquesta** agentes (CrewAI), pipelines de contenido (MCP: Magnific + Higgsfield) y automatizaciones.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El sitio web es, en sí mismo, **la prueba del concepto**: un ecosistema digital bien dirigido.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📂 Documentos de este proyecto
 
-## Deploy on Vercel
+| Documento | Contenido |
+|---|---|
+| [`docs/01-contexto-y-estrategia.md`](docs/01-contexto-y-estrategia.md) | Contexto, posicionamiento, público, análisis Behance+CV, línea conceptual y técnica |
+| [`docs/02-curaduria-proyectos.md`](docs/02-curaduria-proyectos.md) | Curaduría y jerarquía de proyectos (audiovisual + tech), ángulo de storytelling por caso |
+| [`docs/03-plan-desarrollo.md`](docs/03-plan-desarrollo.md) | Arquitectura, sistema de diseño, UX/UI, copy, stack, 3D/animación, SEO, **skills y repos**, roadmap por sprints |
+| [`docs/04-direccion-de-diseno.md`](docs/04-direccion-de-diseno.md) | Biblia de diseño adaptando el referente armanbusatlic.com a tu marca (secciones, color, tipo, motion) |
+| [`docs/05-plan-animaciones.md`](docs/05-plan-animaciones.md) | Recetas de animación en Framer Motion para replicar el motion del referente |
+| [`docs/06-referencias-tecnicas.md`](docs/06-referencias-tecnicas.md) | Repos y librerías de referencia: scroll-3D (drei ScrollControls), flujos tipo n8n (React Flow), universo Magnific |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ⚙️ Línea técnica propuesta (resumen)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Idioma:** Español como base, con microcopy/EN selectivo para alcance tech internacional.
+- **Stack:** Next.js 15 (App Router) · Tailwind CSS · Framer Motion + GSAP · React Three Fiber (3D) · MDX para casos.
+- **Infra:** Vercel (deploy + analytics) · Supabase (formularios/newsletter) · Resend (correo).
+- **Assets:** Magnific (imagen/video/3D/audio IA) · HyperFrames (showreel/motion) · Canva.
+
+> Decisiones abiertas a validar en la fase de diseño. Ver detalle y alternativas en
+> [`docs/03-plan-desarrollo.md`](docs/03-plan-desarrollo.md).
+
+## ✅ Próximos pasos inmediatos
+
+1. Validar concepto rector y paleta (fase de diseño).
+2. Completar **métricas/resultados reales** de los proyectos marcados con `[dato por confirmar]` en la curaduría.
+3. Arrancar Sprint 1 (sistema de diseño + wireframes).

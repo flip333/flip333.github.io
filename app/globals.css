@@ -1,26 +1,321 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #050505;
+  --color-ink-soft: #0e0d0c;
+  --color-surface: #141210;
+  --color-paper: #f2f0ea;
+  --color-muted: #8a857c;
+  --color-amber: #ff7a18;
+  --color-signal: #ff9e3d;
+
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jet);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: #09090b;
+}
+
+/* ---- Lenis smooth scroll ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- Film grain overlay ---- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Rotating conic glow ring (leonardo "gooey" border) ---- */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes glowspin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    rgba(255, 122, 24, 0) 0deg,
+    #ff7a18 70deg,
+    rgba(255, 122, 24, 0) 150deg,
+    rgba(255, 158, 61, 0) 200deg,
+    #ff9e3d 280deg,
+    rgba(255, 158, 61, 0) 340deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: glowspin 6s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---- Glassmorphism (destacados y tarjetas) ---- */
+.glass {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+.glass-amber {
+  background: linear-gradient(135deg, rgba(255, 122, 24, 0.12), rgba(255, 255, 255, 0.03) 55%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 138, 46, 0.24);
+  box-shadow:
+    0 24px 60px -24px rgba(255, 122, 24, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Estelas de luz naranja (light trails) ---- */
+@keyframes traildrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--tr-rot, -18deg)) scaleX(var(--tr-sx, 1.6)) scaleY(1);
+    opacity: var(--tr-op, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--tr-dx, 5%), var(--tr-dy, -4%), 0) rotate(var(--tr-rot, -18deg)) scaleX(calc(var(--tr-sx, 1.6) * 1.12)) scaleY(1.1);
+    opacity: calc(var(--tr-op, 0.45) * 1.35);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tr-rot, -18deg)) scaleX(var(--tr-sx, 1.6)) scaleY(1);
+    opacity: var(--tr-op, 0.45);
+  }
+}
+.light-trail {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(var(--tr-blur, 70px));
+  background: radial-gradient(
+    ellipse at center,
+    var(--tr-color, rgba(255, 122, 24, 0.9)) 0%,
+    rgba(255, 122, 24, 0.25) 42%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+  animation: traildrift var(--tr-dur, 20s) ease-in-out infinite;
+  animation-delay: var(--tr-delay, 0s);
+}
+
+/* ---- Textura de ruido (grano fino para los fondos) ---- */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-trail {
+    animation: none;
+  }
+}
+
+/* ---- Subtle technical grid ---- */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ---- Marquee infinito ---- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* ---- Oficina de agentes "en funcionamiento" ---- */
+@keyframes barfill {
+  0% { transform: scaleX(0.05); }
+  55% { transform: scaleX(1); }
+  60% { transform: scaleX(1); }
+  100% { transform: scaleX(0.05); }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes logrise {
+  0% { opacity: 0; transform: translateY(6px); }
+  4% { opacity: 1; transform: translateY(0); }
+  21% { opacity: 1; transform: translateY(0); }
+  25% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes dotpulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.bar-fill {
+  transform-origin: left center;
+  animation: barfill 3.4s ease-in-out infinite;
+}
+.agent-dot {
+  animation: dotpulse 1.6s ease-in-out infinite;
+}
+.log-line {
+  animation: logrise 4s ease-in-out infinite;
+}
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill, .agent-dot, .log-line, .cursor-blink { animation: none; }
+}
+
+/* ---- Avatares de la oficina de agentes (sprites) ---- */
+@keyframes oficbob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes oficstep {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.ofic-char { animation: oficbob 2.4s ease-in-out infinite; will-change: transform; }
+.ofic-a { animation: oficstep 0.9s steps(1) infinite; }
+.ofic-b { animation: oficstep 0.9s steps(1) infinite; animation-delay: -0.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .ofic-char, .ofic-a, .ofic-b { animation: none; }
+  .ofic-b { opacity: 0; }
+}
+
+/* ---- Monitores de la oficina (tareas en ejecución) ---- */
+@keyframes offbar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes offscan {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes offtype {
+  0% { width: 8%; }
+  70% { width: 92%; }
+  100% { width: 8%; }
+}
+@keyframes offrise {
+  0% { transform: translateY(6px) scale(0.9); opacity: 0.4; }
+  50% { transform: translateY(-2px) scale(1); opacity: 1; }
+  100% { transform: translateY(6px) scale(0.9); opacity: 0.4; }
+}
+@keyframes offpulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.off-bar { transform-origin: bottom; animation: offbar 1.3s ease-in-out infinite; }
+.off-scan { animation: offscan 2.1s linear infinite; }
+.off-type { animation: offtype 2.4s ease-in-out infinite; }
+.off-rise { animation: offrise 1.8s ease-in-out infinite; }
+.off-pulse { animation: offpulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .off-bar, .off-scan, .off-type, .off-rise, .off-pulse { animation: none; }
+}
+
+/* ---- Líneas de flujo (canvas del sistema) ---- */
+@keyframes dashflow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.flowline {
+  stroke-dasharray: 3 5;
+  animation: dashflow 1.4s linear infinite;
+}
+
+/* ---- Halftone (puntos) estilo DZP ---- */
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.55) 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* ---- React Flow (DZP) ---- */
+.react-flow__handle {
+  width: 7px;
+  height: 7px;
+  background: var(--color-amber);
+  border: none;
+}
+.react-flow__attribution {
+  background: rgba(0, 0, 0, 0.35);
+}
+.react-flow__attribution a {
+  color: var(--color-muted);
+  font-size: 9px;
+}
+.react-flow__edge-path {
+  stroke-linecap: round;
 }

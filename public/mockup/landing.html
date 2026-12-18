@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Santiago Muñoz — esquema landing (adaptado de Nguyan)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0908; --bg2:#0f0d0b; --panel:#17130f; --panel2:#1d1813;
+    --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+    --cream:#f2ece1; --muted:#938c80;
+    --orange:#ff6a1f; --orange2:#ff8a3d; --ember:#ff3b1f;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--cream);
+    font-family:'Inter',system-ui,sans-serif; line-height:1.6;
+    overflow-x:hidden; position:relative;
+  }
+  /* grano film 35mm */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:999; opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:'Space Grotesk';font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .accent{color:var(--orange)}
+  .grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .pill-orange{background:var(--orange);color:#1a0d04;box-shadow:0 0 34px rgba(255,106,31,.45)}
+  .pill-orange:hover{background:var(--orange2)}
+  .pill-ghost{background:transparent;border-color:var(--line2);color:var(--cream)}
+  .pill-ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,9,8,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.02em;font-size:16px}
+  .brand .dot{color:var(--orange)}
+  .navlinks{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+  .navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:var(--cream)}
+
+  /* HERO */
+  .hero{position:relative;padding:96px 0 70px;overflow:hidden}
+  .hero .glow{position:absolute;right:-180px;top:-80px;width:720px;height:720px;border-radius:50%;
+    background:radial-gradient(circle at center,rgba(255,106,31,.55),rgba(255,59,31,.18) 38%,transparent 66%);filter:blur(30px);pointer-events:none}
+  .hero .arc{position:absolute;right:-60px;top:230px;width:640px;height:320px;border-radius:50%;
+    background:transparent;box-shadow:0 0 120px 10px rgba(255,138,61,.55);border-top:2px solid rgba(255,160,90,.8);transform:rotate(-14deg);pointer-events:none;opacity:.8}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+  h1.display{font-family:'Anton';font-weight:400;line-height:.94;letter-spacing:.005em;
+    font-size:clamp(46px,7vw,104px);text-transform:none;margin:18px 0 20px}
+  h1.display .l2{color:var(--orange)}
+  .hero p.sub{color:#cfc7ba;font-size:18px;max-width:30ch;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;align-items:center}
+  .word-rota{display:inline-block;border-bottom:3px solid var(--orange)}
+  /* tarjeta mock */
+  .mock{position:relative;border-radius:var(--radius);padding:22px;background:
+    radial-gradient(130% 120% at 80% 0%,rgba(255,106,31,.9),rgba(255,59,31,.55) 40%,rgba(20,14,10,.2) 72%),var(--panel);
+    border:1px solid var(--line2);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .mock .tag{font-family:'Space Grotesk';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#2a1608}
+  .mock .big{font-family:'Anton';font-size:44px;color:#1a0d04;line-height:1}
+  .mock .chips{display:flex;gap:8px;margin-top:10px}
+  .chip{width:34px;height:34px;border-radius:50%;background:#1a0d04;border:2px solid rgba(255,255,255,.25)}
+  .statcard{position:absolute;left:-26px;bottom:34px;background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .statcard .n{font-family:'Anton';font-size:30px;color:var(--orange)}
+  .statcard .t{font-size:11px;color:var(--muted)}
+
+  /* SECTION base */
+  section{padding:84px 0;position:relative}
+  .sec-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .sec-eyebrow .ln{height:1px;width:46px;background:var(--orange)}
+  h2{font-family:'Space Grotesk';font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.01em}
+  .lead{color:#c7bfb2;font-size:17px;max-width:62ch;margin-top:16px}
+
+  /* ABOUT editorial */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:54px}
+  .meta div{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-size:14px}
+  .meta .k{color:var(--muted)} .meta .v{color:var(--cream)}
+
+  /* PILLARS */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.25s;position:relative;overflow:hidden}
+  .card:hover{border-color:rgba(255,106,31,.5);transform:translateY(-4px)}
+  .card .ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,106,31,.14);color:var(--orange);margin-bottom:18px}
+  .card h3{font-family:'Space Grotesk';font-size:21px;font-weight:600;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .card li{display:flex;gap:9px;align-items:center;font-size:13.5px;color:#cdc5b8}
+  .card li .ck{color:var(--orange);font-weight:700}
+
+  /* PROCESS */
+  .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .step{border:1px dashed var(--line2);border-radius:18px;padding:24px;background:linear-gradient(180deg,rgba(255,106,31,.05),transparent)}
+  .step .no{font-family:'Anton';font-size:14px;color:var(--orange);letter-spacing:.1em}
+  .step h4{font-family:'Space Grotesk';font-size:18px;margin:6px 0 14px}
+  .step li{list-style:none;font-size:13.5px;color:#cdc5b8;padding:6px 0;display:flex;gap:8px}
+  .step li::before{content:"✓";color:var(--orange)}
+
+  /* MARCAS marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:var(--bg2)}
+  .track{display:flex;gap:60px;white-space:nowrap;animation:scroll 22s linear infinite}
+  .track span{font-family:'Space Grotesk';font-weight:600;font-size:22px;color:#6b6459;letter-spacing:.02em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* CONTACT */
+  .contact{border-radius:30px;padding:54px;background:
+    radial-gradient(120% 140% at 85% 10%,rgba(255,106,31,.95),rgba(255,59,31,.6) 45%,rgba(20,14,10,.3)),var(--panel);
+    border:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+  .contact h2{color:#140a03}
+  .contact p{color:#2a1608;margin-top:10px;font-size:15px}
+  .form{background:rgba(10,9,8,.5);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px;backdrop-filter:blur(6px)}
+  .form .row{display:flex;gap:12px;margin-bottom:12px}
+  .inp{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;color:var(--cream);font-size:13px}
+  footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  @media(max-width:860px){.hero-grid,.about,.cards,.proc,.contact{grid-template-columns:1fr}.navlinks{display:none}.statcard{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">Santiago Muñoz<span class="dot">.</span></div>
+  <div class="navlinks"><a href="#">Inicio</a><a href="#">Perfil</a><a href="#">Qué hago</a><a href="#">Marcas</a><a href="#">Contacto</a></div>
+  <button class="pill pill-orange">Hablemos</button>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero grid-bg">
+  <div class="glow"></div><div class="arc"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Bogotá · estrategia, contenido y tecnología</span>
+      <h1 class="display">Entre cámaras,<br/><span class="l2">dashboards</span><br/>y prompts.</h1>
+      <p class="sub">Ecosistemas digitales donde la historia, los datos y la IA trabajan juntos — para que las ideas funcionen, crezcan y se adapten.</p>
+      <div class="hero-cta">
+        <button class="pill pill-orange">Entra al mundo →</button>
+        <button class="pill pill-ghost">Ver trabajo</button>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="mock">
+        <div><span class="tag">Un mundo de posibilidades</span>
+          <div class="big" style="margin-top:8px">Full&nbsp;stack<br/>marketing + IA</div></div>
+        <div>
+          <div class="chips"><div class="chip"></div><div class="chip"></div><div class="chip"></div></div>
+          <p style="color:#2a1608;font-size:12px;margin-top:10px">cámara · dashboard · prompt</p>
+        </div>
+      </div>
+      <div class="statcard"><div class="n">+6</div><div class="t">áreas en un solo perfil</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+    <div>
+      <div class="sec-eyebrow"><span class="ln"></span><span class="eyebrow">El punto de partida</span></div>
+      <h2>Del cine a los sistemas que <span class="accent">sostienen</span> las ideas.</h2>
+      <p class="lead">Del cine y la televisión a la construcción de sistemas digitales. Una certeza en el camino: una buena historia se pierde sin un sistema que la sostenga. Hoy el trabajo se mueve entre cámaras, dashboards y prompts, para convertir proyectos en marcas vivas.</p>
+    </div>
+    <div class="meta">
+      <div><span class="k">Perfil</span><span class="v">Mg. Contenido digital · Realizador</span></div>
+      <div><span class="k">Hace</span><span class="v">Estrategia · Contenido · IA · Automatización</span></div>
+      <div><span class="k">Base</span><span class="v">Bogotá, Colombia</span></div>
+      <div><span class="k">No todo es IA</span><span class="v accent">Portafolio audiovisual ↗</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="ln"></span><span class="eyebrow">Qué hago</span></div>
+    <h2>Tres territorios, <span class="accent">un mismo mundo</span>.</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">◐</div>
+        <h3>Full stack marketing</h3>
+        <p>El perfil completo, no una sola pata. Las seis piezas trabajan juntas, sin costuras.</p>
+        <ul>
+          <li><span class="ck">+</span> Paid media optimizado con IA</li>
+          <li><span class="ck">+</span> SEO y contenido que rankea</li>
+          <li><span class="ck">+</span> Investigación y análisis de datos</li>
+          <li><span class="ck">+</span> Estrategia + desarrollo web</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic">✦</div>
+        <h3>Sistemas de contenido · IA</h3>
+        <p>Publicar sin parar quema a cualquier equipo. La salida no es más gente: es un sistema.</p>
+        <ul>
+          <li><span class="ck">+</span> Oficina de agentes</li>
+          <li><span class="ck">+</span> Content Studio con IA</li>
+          <li><span class="ck">+</span> Piezas cinematográficas (Higgsfield)</li>
+          <li><span class="ck">+</span> Automatizaciones n8n / Make</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic">◆</div>
+        <h3>Consultoría 1:1</h3>
+        <p>Media hora, tu operación sobre la mesa. Sales con un diagnóstico claro.</p>
+        <ul>
+          <li><span class="ck">+</span> Dónde la IA ahorra plata o tiempo</li>
+          <li><span class="ck">+</span> Dónde todavía no vale la pena</li>
+          <li><span class="ck">+</span> Hoja de ruta concreta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="ln"></span><span class="eyebrow">Cómo se construye</span></div>
+    <h2>De la idea al sistema <span class="accent">que crece</span>.</h2>
+    <div class="proc">
+      <div class="step"><div class="no">PASO 01</div><h4>Entender</h4>
+        <ul><li>Investigación de mercado</li><li>Audiencia y objetivos</li><li>Datos que deciden</li></ul></div>
+      <div class="step"><div class="no">PASO 02</div><h4>Diseñar</h4>
+        <ul><li>Narrativa y marca</li><li>Ecosistema y web</li><li>Contenido con IA</li></ul></div>
+      <div class="step"><div class="no">PASO 03</div><h4>Automatizar y medir</h4>
+        <ul><li>Flujos que corren solos</li><li>Dashboards de control</li><li>Iterar y escalar</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="marquee"><div class="track">
+  <span>Agencia MF</span><span>MinTIC</span><span>Canal 13</span><span>ASPU</span><span>Tejidos Pallay</span><span>Genflow</span><span>Rafa Trujillo</span>
+  <span>Agencia MF</span><span>MinTIC</span><span>Canal 13</span><span>ASPU</span><span>Tejidos Pallay</span><span>Genflow</span><span>Rafa Trujillo</span>
+</div></div>
+
+<!-- CONTACT -->
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>¿Lo montamos juntos?</h2>
+        <p>¿Una idea, un reto o una vacante? Hablemos.</p>
+      </div>
+      <div class="form">
+        <div class="row"><input class="inp" placeholder="Nombre"/><input class="inp" placeholder="Correo"/></div>
+        <div class="row"><input class="inp" placeholder="Cuéntame la idea" style="height:70px"/></div>
+        <button class="pill pill-orange" style="width:100%;justify-content:center">Enviar →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© 2026 Santiago Muñoz — entre cámaras, dashboards y prompts.</div>
+  <div>LinkedIn · Behance · CV</div>
+</footer>
+
+</body>
+</html>

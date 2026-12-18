@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+# raw source media, references & working files (not served by the site)
+/videos
+/output
+/Nueva referencia
