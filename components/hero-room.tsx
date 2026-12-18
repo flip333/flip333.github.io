@@ -140,20 +140,22 @@ export default function HeroRoom() {
               "radial-gradient(52% 50% at 50% 50%, rgba(5,5,5,0.86) 0%, rgba(5,5,5,0.55) 42%, rgba(5,5,5,0) 72%)",
           }}
         />
+        {/* Velo extra solo en móvil: da aire al texto central sobre el fondo cinético */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-ink/72 sm:hidden" />
 
         {/* Panel central */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center px-5">
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-6">
           <div ref={panelRef} className="w-full max-w-xl text-center will-change-transform">
-            <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.3em] text-paper/60">
-              Bogotá · un mundo de posibilidades
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-paper/60 sm:mb-5 sm:text-[11px] sm:tracking-[0.3em]">
+              Un mundo de posibilidades
             </p>
-            <h1 className="font-display text-5xl uppercase leading-[0.92] tracking-tight text-paper sm:text-6xl md:text-7xl">
+            <h1 className="font-display text-[2.6rem] uppercase leading-[0.95] tracking-tight text-paper sm:text-6xl sm:leading-[0.92] md:text-7xl">
               Entre cámaras,
               <br />
               <span className="text-amber">dashboards</span> y{" "}
               <span className="text-signal">prompts</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-md font-sans text-base text-paper/75">
+            <p className="mx-auto mt-5 max-w-md font-sans text-[15px] leading-relaxed text-paper/75 sm:mt-6 sm:text-base">
               Ecosistemas digitales donde la historia, los datos y la IA trabajan
               juntos — para que las ideas funcionen, crezcan y se adapten.
             </p>

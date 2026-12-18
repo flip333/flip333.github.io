@@ -179,15 +179,18 @@ export default function Casos() {
     let trackRadius = 2.8;
     let trackDepth = 2.6;
     let pitch = 0.52;
+    let mobile = false;
     const THETA = 0.73;
 
     function layoutForViewport() {
       const w = host!.clientWidth;
-      const mobile = w < 740;
-      trackRadius = mobile ? 2.35 : 2.95;
-      trackDepth = mobile ? 2.2 : 2.7;
-      pitch = mobile ? 0.46 : 0.52;
-      camera.position.z = mobile ? 8.9 : 8.1;
+      mobile = w < 740;
+      // En móvil: frontal protagonista, vecinos más atrás (y luego atenuados)
+      // para que no se amontonen ni se corten a los lados.
+      trackRadius = mobile ? 2.05 : 2.95;
+      trackDepth = mobile ? 2.95 : 2.7;
+      pitch = mobile ? 0.42 : 0.52;
+      camera.position.z = mobile ? 9.3 : 8.1;
     }
 
     function resize() {
@@ -246,7 +249,8 @@ export default function Casos() {
         // profundidad para ordenar y atenuar lejanos
         m.renderOrder = Math.round(1000 - Math.abs(relative) * 100);
         const mat = m.material as THREE.ShaderMaterial;
-        mat.uniforms.uOpacity.value = THREE.MathUtils.clamp(1 - Math.abs(relative) * 0.42, 0.08, 1);
+        const fall = mobile ? 0.66 : 0.42; // vecinos más tenues en móvil
+        mat.uniforms.uOpacity.value = THREE.MathUtils.clamp(1 - Math.abs(relative) * fall, 0.06, 1);
         m.visible = Math.abs(relative) <= N / 2;
       }
 

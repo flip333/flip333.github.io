@@ -22,7 +22,6 @@ const TILES = [
   { src: "/video/tile/sis-gen4.mp4", label: "Stop-motion" },
 ];
 const N = TILES.length; // 14
-const COLS = 7;
 
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -36,6 +35,7 @@ export default function SistemasReel() {
   const rects = useRef<{ start: Rect[]; end: Rect[] }>({ start: [], end: [] });
   const raw = useRef(0);
   const smooth = useRef(0);
+  const visibleCount = useRef(N);
 
   useEffect(() => {
     const st = stage.current;
@@ -47,33 +47,49 @@ export default function SistemasReel() {
     const computeRects = () => {
       const W = st.clientWidth;
       const H = st.clientHeight;
+      const mobile = W < 740;
+      // En móvil: 4 columnas con un subconjunto de clips (proporción tipo reel
+      // vertical) en vez de 7 tiras delgadas. Desktop se mantiene en 7×2 = 14.
+      const cols = mobile ? 4 : 7;
+      const count = mobile ? 8 : N;
+      visibleCount.current = count;
+      const rows = Math.ceil(count / cols); // 2 en ambos casos
+
       const start: Rect[] = [];
       const end: Rect[] = [];
 
-      // INICIO: matriz compacta centrada, thumbnails más grandes
-      const tileS = Math.min(128, W / 8.2);
-      const gapS = Math.max(8, W * 0.007);
-      const mW = COLS * tileS + (COLS - 1) * gapS;
-      const mH = 2 * tileS + gapS;
+      // INICIO: matriz compacta centrada
+      const gapS = Math.max(8, W * (mobile ? 0.012 : 0.007));
+      const tileS = mobile
+        ? Math.min(150, (W * 0.94 - (cols - 1) * gapS) / cols)
+        : Math.min(128, W / 8.2);
+      const mW = cols * tileS + (cols - 1) * gapS;
+      const mH = rows * tileS + (rows - 1) * gapS;
       const ox = (W - mW) / 2;
       const oy = (H - mH) / 2;
 
       // FINAL: dos filas verticales grandes, juntas al centro (banda de texto en medio)
-      const padX = Math.max(12, W * 0.02);
-      const gapE = Math.max(8, W * 0.01);
-      const colW = (W - 2 * padX - (COLS - 1) * gapE) / COLS;
+      const padX = Math.max(12, W * (mobile ? 0.03 : 0.02));
+      const gapE = Math.max(8, W * (mobile ? 0.012 : 0.01));
+      const colW = (W - 2 * padX - (cols - 1) * gapE) / cols;
       const hTop = [1.5, 1.28, 1.62, 1.4, 1.55, 1.3, 1.48];
       const hBot = [1.34, 1.58, 1.3, 1.52, 1.36, 1.6, 1.42];
       const band = H * 0.2; // banda central para el texto (más aire)
       const cy = H / 2;
 
       for (let i = 0; i < N; i++) {
-        const r = Math.floor(i / COLS);
-        const c = i % COLS;
+        const el = tiles.current[i];
+        if (i >= count) {
+          if (el) el.style.display = "none";
+          continue;
+        }
+        if (el) el.style.display = "";
+        const r = Math.floor(i / cols);
+        const c = i % cols;
         start[i] = { x: ox + c * (tileS + gapS), y: oy + r * (tileS + gapS), w: tileS, h: tileS };
 
         let h = colW * (r === 0 ? hTop[c] : hBot[c]);
-        h = Math.min(h, H * 0.46);
+        h = Math.min(h, H * (mobile ? 0.3 : 0.46));
         const x = padX + c * (colW + gapE);
         const jitter = (c % 2) * H * 0.02;
         const y = r === 0 ? cy - band / 2 - h - jitter : cy + band / 2 + jitter;
@@ -83,7 +99,7 @@ export default function SistemasReel() {
 
       end.forEach((e, i) => {
         const el = tiles.current[i];
-        if (!el) return;
+        if (!el || !e) return;
         el.style.left = e.x + "px";
         el.style.top = e.y + "px";
         el.style.width = e.w + "px";
@@ -177,9 +193,9 @@ export default function SistemasReel() {
           last = performance.now();
           rafId = requestAnimationFrame(loop);
         }
-        vids.current.forEach((v) => {
+        vids.current.forEach((v, i) => {
           if (!v) return;
-          if (vis) v.play().catch(() => {});
+          if (vis && i < visibleCount.current) v.play().catch(() => {});
           else v.pause();
         });
       },
