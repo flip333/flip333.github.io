@@ -147,16 +147,13 @@ export default function Formacion() {
                 <img
                   src="/img/santiago-formacion.png"
                   alt="Retrato de Santiago Muñoz"
-                  width={2230}
-                  height={2332}
+                  width={2025}
+                  height={2025}
                   draggable={false}
                   className="h-auto w-full select-none drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
                 />
               </div>
             </div>
-            <span className="pointer-events-none absolute bottom-2 left-1 font-mono text-[10px] uppercase tracking-[0.22em] text-paper/55">
-              [ Realizador &amp; IA ]
-            </span>
           </div>
 
           {/* formación + certificaciones */}
