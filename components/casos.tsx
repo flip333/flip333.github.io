@@ -40,7 +40,7 @@ const PROJECTS: Project[] = [
     title: "Rafa Trujillo",
     tag: "Música · Artista",
     cover: "/img/casos/rafa-site.jpg",
-    href: "https://rafatrujillo.com",
+    href: "https://rafatrujillo.xyz/",
     desc: "Dirección creativa y desarrollo de punta a punta para la web de un artista.",
   },
 ];

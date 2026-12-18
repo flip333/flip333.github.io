@@ -210,16 +210,17 @@ export default function SistemasReel() {
             style={{ background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(8,7,6,0.92) 0%, rgba(8,7,6,0.75) 45%, transparent 75%)" }}
           />
           <span className="relative font-mono text-[10px] uppercase tracking-[0.4em] text-amber">
-            Producción en volumen
+            Sistemas integrales
           </span>
           <h3
             className="relative mt-2 font-display text-[15vw] uppercase leading-[0.82] tracking-tight text-paper md:text-[8vw]"
             style={{ textShadow: "0 2px 30px rgba(0,0,0,0.8), 0 0 60px rgba(255,122,24,0.25)" }}
           >
-            A <span className="text-amber">escala</span>
+            A <span className="text-amber">medida</span>
           </h3>
-          <p className="relative mt-3 max-w-[16rem] font-sans text-sm text-paper/80 md:max-w-md md:text-base">
-            Un sistema de contenido que no para, con una sola estética de marca.
+          <p className="relative mt-3 max-w-[18rem] font-sans text-sm text-paper/80 md:max-w-lg md:text-base">
+            Contenido que complementa el ecosistema digital de cada proyecto — con estrategia,
+            storytelling y realización, no solo IA.
           </p>
         </div>
 

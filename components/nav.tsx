@@ -5,12 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const LINKS = [
   { n: "01", label: "Inicio", href: "#" },
-  { n: "02", label: "Perfil", href: "#perfil" },
-  { n: "03", label: "Qué hago", href: "#territorios" },
-  { n: "04", label: "Casos", href: "#casos" },
-  { n: "05", label: "Implementación IA", href: "#ia" },
-  { n: "06", label: "Marcas", href: "#marcas" },
-  { n: "07", label: "Contacto", href: "#contacto" },
+  { n: "02", label: "Qué hago", href: "#territorios" },
+  { n: "03", label: "Casos", href: "#casos" },
+  { n: "04", label: "Implementación IA", href: "#ia" },
+  { n: "05", label: "Sistemas de contenido", href: "#sistemas-contenido" },
+  { n: "06", label: "Formación", href: "#formacion" },
+  { n: "07", label: "Marcas", href: "#marcas" },
+  { n: "08", label: "Contacto", href: "#contacto" },
 ];
 
 const SOCIALS = [

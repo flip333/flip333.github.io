@@ -43,9 +43,9 @@ const SKILLS: Skill[] = [
   {
     tag: "04",
     title: "Producción audiovisual",
-    desc: "Video cinematográfico con IA, edición y reels que se sienten de marca, en volumen.",
-    stack: ["Premiere", "IA generativa", "Motion", "Color"],
-    meta: "BeBaby · Pallay · Rafa",
+    desc: "Realizador audiovisual: dirección, cámara, guion y edición en proyectos reales — y video con IA cuando suma al relato.",
+    stack: ["Dirección", "Realización", "Edición", "IA generativa", "Color"],
+    meta: "BeBaby · Pallay · Rafa Trujillo",
     accent: "paper",
   },
   {
@@ -68,8 +68,7 @@ const SKILLS: Skill[] = [
 
 const STATS = [
   { n: "+6", l: "años en marketing y creatividad" },
-  { n: "+30", l: "proyectos entre web, pauta y video" },
-  { n: "3", l: "frentes: código · IA · contenido" },
+  { n: "+40", l: "proyectos ejecutados" },
 ];
 
 const dotClass = (a: Accent) => (a === "amber" ? "bg-amber" : a === "signal" ? "bg-signal" : "bg-paper");

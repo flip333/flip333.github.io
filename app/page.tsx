@@ -8,6 +8,7 @@ import Casos from "@/components/casos";
 import ImplementacionIA from "@/components/implementacion-ia";
 import SistemasContenido from "@/components/sistemas-contenido";
 import Proceso from "@/components/proceso";
+import Formacion from "@/components/formacion";
 import MarqueeMarcas from "@/components/marquee-marcas";
 import Contacto from "@/components/contacto";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Nav />
       <HeroRoom />
       <HeroTransition />
+      <Formacion />
       <Territorios />
       <Casos />
       <ImplementacionIA />

@@ -9,18 +9,18 @@ type Brand = { name: string; slug: string; logo?: string; mark?: boolean };
 // Se renderizan en blanco monocromo para que todos luzcan consistentes sobre
 // el fondo oscuro. Si falta (o se ve mal), cae al wordmark tipográfico.
 const MARCAS: Brand[] = [
-  { name: "MinTIC", slug: "mintic" },
+  { name: "MinTIC", slug: "mintic", logo: "/img/marcas/mintic.png" },
   { name: "Rafa Trujillo", slug: "rafa-trujillo" },
   { name: "Western Union", slug: "western-union", logo: "/img/marcas/western-union.svg", mark: true },
-  { name: "PNUD", slug: "pnud" },
+  { name: "PNUD", slug: "pnud", logo: "/img/marcas/pnud.svg", mark: true },
   { name: "USAID", slug: "usaid", logo: "/img/marcas/usaid.png" },
-  { name: "El Mueble Suizo Juniors", slug: "mueble-suizo" },
-  { name: "BeBaby", slug: "bebaby" },
-  { name: "Servientrega", slug: "servientrega" },
-  { name: "Tejidos Pallay", slug: "tejidos-pallay" },
+  { name: "El Mueble Suizo Juniors", slug: "mueble-suizo", logo: "/img/marcas/mueble-suizo.png" },
+  { name: "BeBaby", slug: "bebaby", logo: "/img/marcas/bebaby.png" },
+  { name: "Servientrega", slug: "servientrega", logo: "/img/marcas/servientrega.png" },
+  { name: "Tejidos Pallay", slug: "tejidos-pallay", logo: "/img/marcas/tejidos-pallay.png" },
   { name: "Centro VW", slug: "centro-vw", logo: "/img/marcas/centro-vw.svg", mark: true },
-  { name: "Fundalectura", slug: "fundalectura" },
-  { name: "Gato Dumas", slug: "gato-dumas" },
+  { name: "Fundalectura", slug: "fundalectura", logo: "/img/marcas/fundalectura.png" },
+  { name: "Gato Dumas", slug: "gato-dumas", logo: "/img/marcas/gato-dumas.png" },
   { name: "Utadeo", slug: "utadeo", logo: "/img/marcas/utadeo.svg" },
 ];
 
