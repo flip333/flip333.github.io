@@ -106,36 +106,35 @@ export default function HeroRoom() {
       onUpdate: (self) => {
         const p = self.progress;
 
-        // El cuarto (hero) sale rápido: entra + gira + escala + disuelve.
+        // Túnel fly-through (estilo leonardo): empuje fuerte y rápido, se disuelve.
         if (roomRef.current) {
-          const rp = clamp(p / 0.38);
-          roomRef.current.style.transform = `translateZ(${rp * 520}px) rotate(${rp * 42}deg) scale(${1 + rp * 1.4})`;
-          roomRef.current.style.opacity = String(Math.max(0, 1 - rp * 1.25));
+          const rp = clamp(p / 0.46);
+          roomRef.current.style.transform = `translateZ(${rp * 640}px) rotate(${rp * 46}deg) scale(${1 + rp * 1.75})`;
+          roomRef.current.style.opacity = String(Math.max(0, 1 - rp * 1.3));
         }
-        // El panel central se va antes que nada.
+        // El panel central se va primero.
         if (panelRef.current) {
-          const pp = clamp(p / 0.24);
+          const pp = clamp(p / 0.3);
           panelRef.current.style.opacity = String(1 - pp);
-          panelRef.current.style.transform = `translateY(${-pp * 42}px) scale(${1 - pp * 0.06})`;
-          panelRef.current.style.pointerEvents = p > 0.16 ? "none" : "auto";
+          panelRef.current.style.transform = `translateY(${-pp * 44}px) scale(${1 - pp * 0.06})`;
+          panelRef.current.style.pointerEvents = p > 0.2 ? "none" : "auto";
         }
-        // Mini-transición en video: entra apenas se van las letras, su escala y
-        // opacidad EVOLUCIONAN con el scroll y hacia el final se atenúa suave
-        // (sin negro pleno) para deslizarse hacia la 2ª sección. Es breve: no
-        // hay un segmento muerto en negro, se entiende que hay que seguir bajando.
+        // Video = destello breve puente: entra tras las letras, escala y opacidad
+        // evolucionan con el scroll y se desliza enseguida hacia la 2ª sección.
+        // No se queda: el usuario no pasa todo el scroll viendo el video.
         if (videoWrapRef.current) {
-          const vIn = clamp((p - 0.06) / 0.3);        // entra
-          const vFade = clamp((p - 0.72) / 0.28);     // se atenúa hacia la 2ª sección
-          videoWrapRef.current.style.opacity = String(vIn * (1 - 0.55 * vFade));
-          videoWrapRef.current.style.transform = `scale(${1.12 - p * 0.18})`;
+          const vIn = clamp((p - 0.3) / 0.22);
+          const vOut = clamp((p - 0.68) / 0.32);
+          videoWrapRef.current.style.opacity = String(vIn * (1 - 0.45 * vOut));
+          videoWrapRef.current.style.transform = `scale(${1.14 - p * 0.16})`;
         }
         // Viñeta y velo (foco del texto) se abren para dejar ver el video limpio.
-        const focus = 1 - clamp((p - 0.08) / 0.34);
+        const focus = 1 - clamp((p - 0.06) / 0.3);
         if (vignetteRef.current) vignetteRef.current.style.opacity = String(focus);
         if (veilRef.current) veilRef.current.style.opacity = String(focus);
 
-        // El indicador de scroll se mantiene durante casi toda la transición.
-        if (hintRef.current) hintRef.current.style.opacity = String(1 - clamp((p - 0.8) / 0.2));
+        // El indicador de scroll se mantiene durante la transición.
+        if (hintRef.current) hintRef.current.style.opacity = String(1 - clamp((p - 0.72) / 0.28));
       },
     });
 
@@ -143,7 +142,7 @@ export default function HeroRoom() {
   }, []);
 
   return (
-    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "130vh" }}>
+    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "120vh" }}>
       <div
         className="sticky top-0 h-screen w-full overflow-hidden bg-ink"
         style={{ perspective: "1000px", perspectiveOrigin: "50% 50%" }}
