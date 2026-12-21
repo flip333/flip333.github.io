@@ -37,6 +37,7 @@ export default function OficinaLive() {
   const meter = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<number | null>(null); // -1 = Santiago
   const [isMobile, setIsMobile] = useState(false);
+  const [live, setLive] = useState(false); // burbuja de Santiago al entrar en viewport
 
   // layout: escena 3D en tablet/desktop, grilla legible en móvil
   useEffect(() => {
@@ -82,6 +83,7 @@ export default function OficinaLive() {
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting) return;
+        setLive(true);
         if (meter.current) meter.current.style.transform = "scaleX(1)";
         const target = 1240;
         if (reduced) {
@@ -246,6 +248,16 @@ export default function OficinaLive() {
             className="ofi-me absolute bottom-0 left-1/2 z-10 flex -translate-x-1/2 cursor-pointer flex-col items-center"
             style={{ opacity: hovered !== null && hovered !== -1 ? 0.55 : 1, transition: "opacity 0.3s" }}
           >
+            {live && (
+              <div className="speech-bubble pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-[230px] -translate-x-1/2">
+                <div className="speech-bubble-inner relative rounded-2xl rounded-br-sm border border-amber/40 bg-paper px-4 py-2.5 shadow-[0_12px_34px_rgba(255,122,24,0.28)]">
+                  <span className="block text-center font-sans text-[13px] font-semibold leading-snug text-ink">
+                    ¿Qué vamos a automatizar hoy?
+                  </span>
+                  <span className="absolute -bottom-[6px] right-7 h-3 w-3 rotate-45 border-b border-r border-amber/40 bg-paper" />
+                </div>
+              </div>
+            )}
             <div className="ofic-char relative h-[230px] w-[150px] overflow-hidden rounded-b-[40%]" style={{ maskImage: "linear-gradient(to bottom, #000 82%, transparent)" }}>
               <img
                 src="/img/oficina/santiago-front-left.png"
@@ -272,7 +284,17 @@ export default function OficinaLive() {
       {/* layout móvil: Santiago arriba + grilla legible de agentes */}
       {isMobile && (
         <div className="relative z-10 mt-6">
-          <div className="mx-auto mb-6 flex w-[150px] flex-col items-center">
+          <div className="relative mx-auto mb-6 flex w-[150px] flex-col items-center">
+            {live && (
+              <div className="speech-bubble pointer-events-none absolute bottom-full left-1/2 z-30 mb-1 w-max max-w-[200px] -translate-x-1/2">
+                <div className="speech-bubble-inner relative rounded-2xl rounded-br-sm border border-amber/40 bg-paper px-3.5 py-2 shadow-[0_12px_34px_rgba(255,122,24,0.28)]">
+                  <span className="block text-center font-sans text-[12px] font-semibold leading-snug text-ink">
+                    ¿Qué vamos a automatizar hoy?
+                  </span>
+                  <span className="absolute -bottom-[6px] right-6 h-3 w-3 rotate-45 border-b border-r border-amber/40 bg-paper" />
+                </div>
+              </div>
+            )}
             <div
               className="ofic-char relative h-[180px] w-[120px] overflow-hidden rounded-b-[40%]"
               style={{ maskImage: "linear-gradient(to bottom, #000 82%, transparent)" }}

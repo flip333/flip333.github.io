@@ -29,6 +29,7 @@ export default function SistemasReel() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
   const tiles = useRef<HTMLDivElement[]>([]);
   const inners = useRef<HTMLDivElement[]>([]);
   const vids = useRef<HTMLVideoElement[]>([]);
@@ -143,6 +144,9 @@ export default function SistemasReel() {
         ov.style.opacity = String(o);
         ov.style.transform = `translateY(${(1 - o) * 22}px)`;
       }
+      // indicador "Desliza": visible al principio, se va al avanzar el scroll
+      const hn = hint.current;
+      if (hn) hn.style.opacity = String(Math.max(0, 1 - p / 0.1));
     };
 
     computeRects();
@@ -215,6 +219,16 @@ export default function SistemasReel() {
   return (
     <div ref={track} className="relative" style={{ height: "240svh" }}>
       <div ref={stage} data-settled="0" className="group/stage sticky top-0 h-[100svh] w-full overflow-hidden">
+        {/* indicador de interacción: deja claro que la producción se recorre deslizando */}
+        <div ref={hint} className="pointer-events-none absolute inset-x-0 bottom-6 z-40 flex justify-center px-5">
+          <div className="flex items-center gap-3 rounded-full border border-paper/15 bg-ink/55 px-5 py-2.5 backdrop-blur-sm">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-paper/90 sm:text-[11px]">
+              Desliza para ver la producción
+            </span>
+            <span className="animate-bounce text-base leading-none text-amber">↓</span>
+          </div>
+        </div>
+
         {/* texto central que aparece con el scroll */}
         <div
           ref={overlay}

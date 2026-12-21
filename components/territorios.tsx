@@ -71,6 +71,51 @@ const STATS = [
   { n: "+40", l: "proyectos ejecutados" },
 ];
 
+// Número con contador breve al entrar en viewport (conserva prefijos como "+").
+function Stat({ n, l }: { n: string; l: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const prefix = n.replace(/[0-9].*$/, "");
+    const target = parseInt(n.replace(/[^0-9]/g, ""), 10) || 0;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    if (reduced) {
+      el.textContent = prefix + target.toLocaleString("es-CO");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        const start = performance.now();
+        const dur = 1100;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / dur);
+          const v = Math.round(target * (t * (2 - t))); // easeOut
+          el.textContent = prefix + v.toLocaleString("es-CO");
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -15% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [n]);
+
+  return (
+    <div className="terr-stat flex flex-col items-center text-center">
+      <div className="font-display text-4xl leading-none text-paper md:text-5xl">
+        <span ref={ref}>{n.replace(/[0-9].*$/, "") + "0"}</span>
+      </div>
+      <div className="mt-1.5 max-w-[160px] font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
+        {l}
+      </div>
+    </div>
+  );
+}
+
 const dotClass = (a: Accent) => (a === "amber" ? "bg-amber" : a === "signal" ? "bg-signal" : "bg-paper");
 const accentHex = (a: Accent) => (a === "amber" ? "#ff7a18" : a === "signal" ? "#ff9e3d" : "#f3ede3");
 
@@ -210,15 +255,10 @@ export default function Territorios() {
           </p>
         </div>
 
-        {/* experiencia en números */}
-        <div className="terr-stats mt-12 flex flex-wrap gap-x-12 gap-y-6 border-y border-white/10 py-7">
+        {/* experiencia en números — paralelos y simétricos a lo ancho */}
+        <div className="terr-stats mt-12 grid grid-cols-2 divide-x divide-white/10 border-y border-white/10 py-7">
           {STATS.map((st) => (
-            <div key={st.l} className="terr-stat">
-              <div className="font-display text-4xl leading-none text-paper md:text-5xl">{st.n}</div>
-              <div className="mt-1.5 max-w-[150px] font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
-                {st.l}
-              </div>
-            </div>
+            <Stat key={st.l} n={st.n} l={st.l} />
           ))}
         </div>
 

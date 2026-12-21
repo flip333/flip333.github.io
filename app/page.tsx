@@ -1,5 +1,6 @@
 import SmoothScroll from "@/components/smooth-scroll";
 import AmbientBg from "@/components/ambient-bg";
+import CursorGlow from "@/components/cursor-glow";
 import Nav from "@/components/nav";
 import HeroRoom from "@/components/hero-room";
 import Territorios from "@/components/territorios";
@@ -16,6 +17,7 @@ export default function Home() {
     <main className="relative w-full">
       <SmoothScroll />
       <AmbientBg />
+      <CursorGlow />
       <Nav />
       <HeroRoom />
       <Formacion />
