@@ -87,7 +87,6 @@ export default function HeroRoom() {
   const vignetteRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const inviteRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -134,15 +133,8 @@ export default function HeroRoom() {
         if (vignetteRef.current) vignetteRef.current.style.opacity = String(focus);
         if (veilRef.current) veilRef.current.style.opacity = String(focus);
 
-        // Texto persuasivo sobre el video: aparece con el video e invita a seguir.
-        if (inviteRef.current) {
-          const iIn = clamp((p - 0.34) / 0.2);
-          const iOut = clamp((p - 0.78) / 0.18);
-          inviteRef.current.style.opacity = String(iIn * (1 - iOut));
-        }
-
-        // El indicador de scroll inicial se va temprano (lo retoma el texto sobre el video).
-        if (hintRef.current) hintRef.current.style.opacity = String(1 - clamp((p - 0.14) / 0.2));
+        // Indicador "Desliza ↓": visible en el hero y durante la transición.
+        if (hintRef.current) hintRef.current.style.opacity = String(1 - clamp((p - 0.72) / 0.22));
       },
     });
 
@@ -232,29 +224,12 @@ export default function HeroRoom() {
           </div>
         </div>
 
-        {/* Texto persuasivo sobre el video: gancho creativo que invita al scroll */}
-        <div
-          ref={inviteRef}
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
-          style={{ opacity: 0 }}
-        >
-          <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.4em] text-amber/80 sm:text-[11px]">
-            [ hay mucho más abajo ]
-          </p>
-          <h2 className="font-display text-[2.3rem] uppercase leading-[0.92] tracking-tight text-paper sm:text-5xl md:text-6xl">
-            Un mundo que se
-            <br />
-            <span className="text-amber">arma al bajar</span>
-          </h2>
-          <span className="mt-7 animate-bounce text-2xl leading-none text-paper/70">↓</span>
-        </div>
-
-        {/* Indicador de scroll inicial (estado hero, antes del video) */}
-        <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex flex-col items-center gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/55">
-            Sigue bajando
+        {/* Indicador de scroll: "Desliza" grande + flecha, en el hero y sobre el video */}
+        <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex flex-col items-center gap-2">
+          <span className="font-display text-2xl uppercase tracking-[0.18em] text-paper/85 sm:text-3xl">
+            Desliza
           </span>
-          <span className="animate-bounce text-base leading-none text-paper/55">↓</span>
+          <span className="animate-bounce text-2xl leading-none text-amber sm:text-3xl">↓</span>
         </div>
       </div>
     </section>

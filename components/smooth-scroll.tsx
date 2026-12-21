@@ -21,7 +21,31 @@ export default function SmoothScroll() {
     gsap.ticker.add(ticker);
     gsap.ticker.lagSmoothing(0);
 
+    // Lenis no intercepta los enlaces ancla por defecto: sin esto, los clics del
+    // menú y los CTAs (#casos, #contacto, …) chocan con el scroll virtual.
+    const onAnchorClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+      const link = (e.target as HTMLElement)?.closest?.(
+        'a[href^="#"]'
+      ) as HTMLAnchorElement | null;
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href) return;
+      if (href === "#") {
+        e.preventDefault();
+        lenis.scrollTo(0);
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target as HTMLElement, { offset: -64 });
+      }
+    };
+    document.addEventListener("click", onAnchorClick);
+
     return () => {
+      document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(ticker);
       lenis.destroy();
     };
