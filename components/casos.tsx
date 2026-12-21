@@ -488,11 +488,15 @@ export default function Casos() {
         </div>
       </div>
 
-      {/* hint */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/35">
-          Desliza o arrastra para explorar
-        </span>
+      {/* Indicador de interacción: deja claro en la jerarquía que se explora deslizando */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center px-5">
+        <div className="flex items-center gap-3 rounded-full border border-paper/15 bg-ink/55 px-5 py-2.5 backdrop-blur-sm">
+          <span className="animate-pulse text-base leading-none text-amber">⟵</span>
+          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-paper/90 sm:text-[11px]">
+            Desliza para explorar
+          </span>
+          <span className="animate-pulse text-base leading-none text-amber">⟶</span>
+        </div>
       </div>
     </section>
   );
