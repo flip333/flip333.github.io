@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 type Project = {
   title: string;
@@ -210,10 +208,10 @@ export default function Casos() {
 
     // --- estado del reel ---
     let phase = 0; // índice flotante amortiguado
-    let targetPhase = 0; // desde scroll
-    let dragOffset = 0; // empuje temporal por arrastre
+    let target = 0; // índice destino (arrastre / teclado / tap)
     let velocity = 0;
     let last = performance.now();
+    const SENS = 1 / 120; // px de arrastre horizontal por tarjeta
 
     const wrap = (r: number) => {
       // envuelve a [-N/2, N/2)
@@ -236,11 +234,9 @@ export default function Casos() {
       const dt = Math.min(dtRaw, 0.05);
       last = now;
 
-      const effectiveTarget = targetPhase + dragOffset;
       const prev = phase;
-      phase += (effectiveTarget - phase) * (1 - Math.exp(-13 * dt));
+      phase += (target - phase) * (1 - Math.exp(-13 * dt));
       velocity = (phase - prev) / Math.max(dt, 0.001);
-      dragOffset *= Math.exp(-6 * dt); // decae el empuje de arrastre
 
       for (let i = 0; i < N; i++) {
         const relative = wrap(i - phase);
@@ -298,39 +294,42 @@ export default function Casos() {
     const ro = new ResizeObserver(() => resize());
     ro.observe(host);
 
-    // --- scroll-driven (ScrollTrigger) ---
-    let st: ScrollTrigger | null = null;
-    if (!reduced) {
-      gsap.registerPlugin(ScrollTrigger);
-      st = ScrollTrigger.create({
-        trigger: sec,
-        start: "top top",
-        end: "+=" + N * 520,
-        pin: true,
-        scrub: 0.5,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          targetPhase = self.progress * (N - 1);
-        },
-      });
-    } else {
-      // sin movimiento autónomo; render una vez
-      render(performance.now());
-    }
+    // Sin scroll-pin: la navegación es por arrastre/deslizamiento.
+    if (reduced) render(performance.now());
 
-    // --- arrastre / click ---
+    // --- arrastre / deslizamiento / tap (navegación principal) ---
     let dragging = false;
     let startX = 0;
     let startY = 0;
     let moved = 0;
+    let dragStartTarget = 0;
     let pid = -1;
     const el = renderer.domElement;
+
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    const pickIndex = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(meshes, false);
+      return hits.length ? meshes.indexOf(hits[0].object as THREE.Mesh) : -1;
+    };
+    // lleva el destino al índice i por el camino más corto (reel continuo)
+    const goTo = (i: number) => {
+      let delta = i - (((Math.round(phase) % N) + N) % N);
+      if (delta > N / 2) delta -= N;
+      if (delta < -N / 2) delta += N;
+      target = Math.round(phase) + delta;
+    };
 
     const onDown = (e: PointerEvent) => {
       dragging = true;
       moved = 0;
       startX = e.clientX;
       startY = e.clientY;
+      dragStartTarget = target;
       pid = e.pointerId;
       el.setPointerCapture?.(pid);
       el.style.cursor = "grabbing";
@@ -340,10 +339,10 @@ export default function Casos() {
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       moved = Math.max(moved, Math.abs(dx), Math.abs(dy));
-      // arrastre izq o abajo = avanza
-      dragOffset = (-dx + dy) * 0.006;
+      // deslizar a la izquierda avanza; el destino sigue al dedo (persistente)
+      target = dragStartTarget - dx * SENS;
     };
-    const endDrag = (e: PointerEvent) => {
+    const finish = (e: PointerEvent, canceled: boolean) => {
       if (!dragging) return;
       dragging = false;
       el.style.cursor = "grab";
@@ -353,33 +352,47 @@ export default function Casos() {
         } catch {}
         pid = -1;
       }
-      if (moved < 6) {
-        // click: abre el proyecto frontal real
-        const p = PROJECTS[frontRef.current];
-        if (p?.href) window.open(p.href, "_blank", "noopener,noreferrer");
+      if (canceled) {
+        // el navegador tomó el gesto (scroll vertical): solo asienta
+        target = Math.round(target);
+        return;
       }
-      dragOffset = 0; // asienta en el índice de scroll
+      const curFront = ((Math.round(phase) % N) + N) % N;
+      if (moved < 6) {
+        // tap: tarjeta lateral → al frente; tarjeta frontal → abre el proyecto
+        const hit = pickIndex(e);
+        if (hit >= 0 && hit !== curFront) {
+          goTo(hit);
+        } else {
+          const p = PROJECTS[curFront];
+          if (p?.href) window.open(p.href, "_blank", "noopener,noreferrer");
+        }
+      } else {
+        // inercia + imán a la tarjeta más cercana
+        target = Math.round(target + THREE.MathUtils.clamp(velocity * 0.12, -1.2, 1.2));
+      }
     };
+    const onUp = (e: PointerEvent) => finish(e, false);
+    const onCancel = (e: PointerEvent) => finish(e, true);
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerup", endDrag);
-    el.addEventListener("pointercancel", endDrag);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onCancel);
 
     // --- teclado ---
     const onKey = (e: KeyboardEvent) => {
       if (!visible) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        window.scrollBy({ top: window.innerHeight * 0.34, behavior: "smooth" });
+        target = Math.round(phase) + 1;
       } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        window.scrollBy({ top: -window.innerHeight * 0.34, behavior: "smooth" });
+        target = Math.round(phase) - 1;
       } else if (e.key === "Home") {
-        sec.scrollIntoView({ behavior: "smooth" });
+        target = 0;
       }
     };
     window.addEventListener("keydown", onKey);
 
     start();
-    ScrollTrigger.refresh();
 
     return () => {
       stop();
@@ -389,9 +402,8 @@ export default function Casos() {
       window.removeEventListener("keydown", onKey);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerup", endDrag);
-      el.removeEventListener("pointercancel", endDrag);
-      st?.kill();
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onCancel);
       geo.dispose();
       meshes.forEach((m) => {
         const mat = m.material as THREE.ShaderMaterial;
@@ -479,7 +491,7 @@ export default function Casos() {
       {/* hint */}
       <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center">
         <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/35">
-          Scroll o arrastra para explorar
+          Desliza o arrastra para explorar
         </span>
       </div>
     </section>

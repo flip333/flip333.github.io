@@ -82,13 +82,21 @@ function RoomSVG() {
 export default function HeroRoom() {
   const wrapRef = useRef<HTMLElement>(null);
   const roomRef = useRef<HTMLDivElement>(null);
+  const videoWrapRef = useRef<HTMLDivElement>(null);
+  const vidRef = useRef<HTMLVideoElement>(null);
+  const vignetteRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    vidRef.current?.play?.().catch(() => {});
+
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !wrapRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
+
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
     const st = ScrollTrigger.create({
       trigger: wrapRef.current,
@@ -97,17 +105,34 @@ export default function HeroRoom() {
       scrub: true,
       onUpdate: (self) => {
         const p = self.progress;
+
+        // El cuarto (hero) sale rápido: entra + gira + escala + disuelve.
         if (roomRef.current) {
-          // misma receta que leonardo: entrar + girar + escalar + disolver
-          roomRef.current.style.transform = `translateZ(${p * 560}px) rotate(${p * 45}deg) scale(${1 + p * 1.5})`;
-          roomRef.current.style.opacity = String(Math.max(0, 1 - p * 1.15));
+          const rp = clamp(p / 0.42);
+          roomRef.current.style.transform = `translateZ(${rp * 520}px) rotate(${rp * 42}deg) scale(${1 + rp * 1.4})`;
+          roomRef.current.style.opacity = String(Math.max(0, 1 - rp * 1.2));
         }
+        // El panel central se va antes que nada.
         if (panelRef.current) {
-          panelRef.current.style.opacity = String(Math.max(0, 1 - p * 2.4));
-          panelRef.current.style.transform = `translateY(${-p * 40}px) scale(${1 - p * 0.06})`;
-          panelRef.current.style.pointerEvents = p > 0.35 ? "none" : "auto";
+          const pp = clamp(p / 0.26);
+          panelRef.current.style.opacity = String(1 - pp);
+          panelRef.current.style.transform = `translateY(${-pp * 40}px) scale(${1 - pp * 0.06})`;
+          panelRef.current.style.pointerEvents = p > 0.18 ? "none" : "auto";
         }
-        if (hintRef.current) hintRef.current.style.opacity = String(Math.max(0, 1 - p * 4));
+        // El video entra apenas el hero empieza a desvanecerse, escala con el
+        // scroll (push-in) y al final se funde al negro = fondo de la 2ª sección.
+        if (videoWrapRef.current) {
+          const vIn = clamp((p - 0.08) / 0.37);
+          const vOut = clamp((p - 0.8) / 0.2);
+          videoWrapRef.current.style.opacity = String(vIn * (1 - vOut));
+          videoWrapRef.current.style.transform = `scale(${1.16 - p * 0.16})`;
+        }
+        // Viñeta y velo (foco del texto) se abren para dejar ver el video limpio.
+        const focus = 1 - clamp((p - 0.1) / 0.4);
+        if (vignetteRef.current) vignetteRef.current.style.opacity = String(focus);
+        if (veilRef.current) veilRef.current.style.opacity = String(focus);
+
+        if (hintRef.current) hintRef.current.style.opacity = String(Math.max(0, 1 - p * 5));
       },
     });
 
@@ -115,7 +140,7 @@ export default function HeroRoom() {
   }, []);
 
   return (
-    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "220vh" }}>
+    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "170vh" }}>
       <div
         className="sticky top-0 h-screen w-full overflow-hidden bg-ink"
         style={{ perspective: "1000px", perspectiveOrigin: "50% 50%" }}
@@ -123,10 +148,30 @@ export default function HeroRoom() {
         {/* Estelas de luz naranja de fondo */}
         <LightTrails variant="hero" className="z-0" />
 
+        {/* Puente en video: se revela mientras el hero se disuelve */}
+        <div
+          ref={videoWrapRef}
+          className="absolute inset-0 z-[1] will-change-transform"
+          style={{ opacity: 0 }}
+        >
+          <video
+            ref={vidRef}
+            src="/video/hero-transition.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover"
+          />
+          {/* fundidos para unir con el negro del hero (arriba) y la sección (abajo) */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink" />
+        </div>
+
         {/* Room (arte plano con perspectiva) */}
         <div
           ref={roomRef}
-          className="hero-room absolute inset-0 will-change-transform"
+          className="hero-room absolute inset-0 z-[2] will-change-transform"
           style={{ transformStyle: "preserve-3d", filter: "drop-shadow(0 0 10px rgba(255,122,24,0.25))" }}
         >
           <RoomSVG />
@@ -134,6 +179,7 @@ export default function HeroRoom() {
 
         {/* Viñeta para foco central */}
         <div
+          ref={vignetteRef}
           className="pointer-events-none absolute inset-0 z-10"
           style={{
             background:
@@ -141,7 +187,7 @@ export default function HeroRoom() {
           }}
         />
         {/* Velo extra solo en móvil: da aire al texto central sobre el fondo cinético */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-ink/72 sm:hidden" />
+        <div ref={veilRef} className="pointer-events-none absolute inset-0 z-10 bg-ink/72 sm:hidden" />
 
         {/* Panel central */}
         <div className="absolute inset-0 z-20 flex items-center justify-center px-6">
