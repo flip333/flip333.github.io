@@ -108,31 +108,34 @@ export default function HeroRoom() {
 
         // El cuarto (hero) sale rápido: entra + gira + escala + disuelve.
         if (roomRef.current) {
-          const rp = clamp(p / 0.42);
+          const rp = clamp(p / 0.38);
           roomRef.current.style.transform = `translateZ(${rp * 520}px) rotate(${rp * 42}deg) scale(${1 + rp * 1.4})`;
-          roomRef.current.style.opacity = String(Math.max(0, 1 - rp * 1.2));
+          roomRef.current.style.opacity = String(Math.max(0, 1 - rp * 1.25));
         }
         // El panel central se va antes que nada.
         if (panelRef.current) {
-          const pp = clamp(p / 0.26);
+          const pp = clamp(p / 0.24);
           panelRef.current.style.opacity = String(1 - pp);
-          panelRef.current.style.transform = `translateY(${-pp * 40}px) scale(${1 - pp * 0.06})`;
-          panelRef.current.style.pointerEvents = p > 0.18 ? "none" : "auto";
+          panelRef.current.style.transform = `translateY(${-pp * 42}px) scale(${1 - pp * 0.06})`;
+          panelRef.current.style.pointerEvents = p > 0.16 ? "none" : "auto";
         }
-        // El video entra apenas el hero empieza a desvanecerse, escala con el
-        // scroll (push-in) y al final se funde al negro = fondo de la 2ª sección.
+        // Mini-transición en video: entra apenas se van las letras, su escala y
+        // opacidad EVOLUCIONAN con el scroll y hacia el final se atenúa suave
+        // (sin negro pleno) para deslizarse hacia la 2ª sección. Es breve: no
+        // hay un segmento muerto en negro, se entiende que hay que seguir bajando.
         if (videoWrapRef.current) {
-          const vIn = clamp((p - 0.08) / 0.37);
-          const vOut = clamp((p - 0.8) / 0.2);
-          videoWrapRef.current.style.opacity = String(vIn * (1 - vOut));
-          videoWrapRef.current.style.transform = `scale(${1.16 - p * 0.16})`;
+          const vIn = clamp((p - 0.06) / 0.3);        // entra
+          const vFade = clamp((p - 0.72) / 0.28);     // se atenúa hacia la 2ª sección
+          videoWrapRef.current.style.opacity = String(vIn * (1 - 0.55 * vFade));
+          videoWrapRef.current.style.transform = `scale(${1.12 - p * 0.18})`;
         }
         // Viñeta y velo (foco del texto) se abren para dejar ver el video limpio.
-        const focus = 1 - clamp((p - 0.1) / 0.4);
+        const focus = 1 - clamp((p - 0.08) / 0.34);
         if (vignetteRef.current) vignetteRef.current.style.opacity = String(focus);
         if (veilRef.current) veilRef.current.style.opacity = String(focus);
 
-        if (hintRef.current) hintRef.current.style.opacity = String(Math.max(0, 1 - p * 5));
+        // El indicador de scroll se mantiene durante casi toda la transición.
+        if (hintRef.current) hintRef.current.style.opacity = String(1 - clamp((p - 0.8) / 0.2));
       },
     });
 
@@ -140,7 +143,7 @@ export default function HeroRoom() {
   }, []);
 
   return (
-    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "170vh" }}>
+    <section id="hero" ref={wrapRef} className="relative w-full" style={{ height: "130vh" }}>
       <div
         className="sticky top-0 h-screen w-full overflow-hidden bg-ink"
         style={{ perspective: "1000px", perspectiveOrigin: "50% 50%" }}
@@ -222,11 +225,12 @@ export default function HeroRoom() {
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <div ref={hintRef} className="absolute inset-x-0 bottom-6 z-20 flex justify-center">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/40">
-            Scroll para entrar
+        {/* Scroll hint: visible durante la transición para invitar a seguir bajando */}
+        <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex flex-col items-center gap-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/55">
+            Sigue bajando
           </span>
+          <span className="animate-bounce text-base leading-none text-paper/55">↓</span>
         </div>
       </div>
     </section>
