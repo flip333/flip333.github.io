@@ -32,6 +32,21 @@ body {
   color: #09090b;
 }
 
+/* ---- Reparto uniforme de líneas (responsive) ----
+   Títulos: líneas de ancho parejo. Párrafos: sin palabras huérfanas. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+
 /* ---- Lenis smooth scroll ---- */
 html.lenis,
 html.lenis body {
