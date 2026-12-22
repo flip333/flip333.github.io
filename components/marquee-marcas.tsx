@@ -72,9 +72,13 @@ export default function MarqueeMarcas() {
         <div className="flex items-center gap-4">
           <span className="h-px w-12 bg-amber" />
           <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-paper/50">
-            Marcas e instituciones que han confiado
+            Confianza · Trayectoria
           </span>
         </div>
+        <h2 className="mt-4 max-w-3xl font-display text-3xl uppercase leading-[0.95] tracking-tight text-paper md:text-5xl">
+          La oportunidad de trabajar con{" "}
+          <span className="text-amber">marcas e instituciones</span> como:
+        </h2>
       </div>
       <div className="relative z-10 flex flex-col gap-5">
         <Row />

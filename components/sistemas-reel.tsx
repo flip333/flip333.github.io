@@ -221,9 +221,9 @@ export default function SistemasReel() {
       <div ref={stage} data-settled="0" className="group/stage sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* indicador de interacción: deja claro que la producción se recorre deslizando */}
         <div ref={hint} className="pointer-events-none absolute inset-x-0 bottom-6 z-40 flex justify-center px-5">
-          <div className="flex items-center gap-3 rounded-full border border-paper/15 bg-ink/55 px-5 py-2.5 backdrop-blur-sm">
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-paper/90 sm:text-[11px]">
-              Desliza para ver la producción
+          <div className="flex items-center gap-2.5 rounded-full border border-paper/15 bg-ink/55 px-4 py-2.5 backdrop-blur-sm sm:gap-3 sm:px-5">
+            <span className="whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-paper/90 sm:tracking-[0.3em] sm:text-[11px]">
+              Desliza para explorar
             </span>
             <span className="animate-bounce text-base leading-none text-amber">↓</span>
           </div>

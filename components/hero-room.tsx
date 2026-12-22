@@ -224,9 +224,15 @@ export default function HeroRoom() {
           </div>
         </div>
 
+        {/* Velo inferior: separa el indicador del túnel de palabras del fondo */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-36 bg-gradient-to-t from-ink via-ink/75 to-transparent" />
+
         {/* Indicador de scroll: "Desliza" grande + flecha, en el hero y sobre el video */}
         <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex flex-col items-center gap-2">
-          <span className="font-display text-2xl uppercase tracking-[0.18em] text-paper/85 sm:text-3xl">
+          <span
+            className="font-display text-2xl uppercase tracking-[0.18em] text-paper/90 sm:text-3xl"
+            style={{ textShadow: "0 2px 18px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7)" }}
+          >
             Desliza
           </span>
           <span className="animate-bounce text-2xl leading-none text-amber sm:text-3xl">↓</span>
